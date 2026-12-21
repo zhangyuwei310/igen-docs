@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>策略中心 | Wise Pro 技术手册</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#1c1e21}header{position:fixed;inset:0 0 auto;height:60px;background:white;box-shadow:0 1px 3px #0002;display:flex;align-items:center;gap:32px;padding:0 20px;z-index:3}header img{width:120px;display:block}header span{margin-left:auto;font-size:14px;color:#606770}header details{position:relative}summary,button{cursor:pointer}summary{list-style:none}summary:after{content:" ▾"}header details > div{position:absolute;background:white;width:195px;padding:12px;box-shadow:0 4px 14px #0002;border-radius:6px}#menu{display:none}nav{position:fixed;inset:60px auto 0 0;width:300px;border-right:1px solid #ddd;overflow:auto;padding:10px 8px 42px;background:white;scrollbar-width:thin;z-index:2}a{color:#2868ec;text-decoration:none}nav a{display:block;color:#606770;padding:6px 12px;flex:1;line-height:1.4}nav .row,.sub a{border-radius:5px;margin:3px 0}.row{display:flex;align-items:center}.row:hover,.sub a:hover,.row:has(.active),.sub a.active{background:#f2f3f4}.active{color:#276cff}button{border:none;background:none;font:26px/1 system-ui;color:#757575;width:40px}.open button{transform:rotate(90deg)}.sub{display:none;margin-left:14px}.open .sub{display:block}main{margin-left:300px;padding:80px 28px 60px;max-width:1050px}h1,h2,h3{line-height:1.28;margin:1.6em 0 .7em}h1{font-size:46px;margin:.45em 0}h2{font-size:30px}h3{font-size:23px}.crumb{font-size:14px;color:#717885}.crumb span{display:inline-block;padding:4px 12px;background:#f2f3f4;color:#2967e8;border-radius:22px}img{max-width:100%;height:auto}article>img{vertical-align:middle;margin:5px 0}article img[width]:not(td img){cursor:zoom-in}.scroll{overflow:auto;margin:18px 0}table{border-collapse:collapse;min-width:55%}td,th{border:1px solid #dadde1;padding:11px 14px}tr:nth-child(even){background:#f6f7f8}td:first-child{min-width:65px}td img{max-width:none}th{white-space:nowrap}li+li{margin-top:5px}.box{padding:14px 18px;background:#edf9fd;border-left:5px solid #43b6dc;border-radius:6px;margin:18px 0}.warning{background:#fff6df;border-color:#e6a318}.tip{background:#e9f8ef;border-color:#31ad69}.box>:last-child{margin-bottom:0}footer{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;gap:18px}footer a{border:1px solid #dadde1;border-radius:7px;padding:13px 16px;font-weight:600}footer a:hover{border-color:#2868ec}footer a:last-child{text-align:right}small{display:block;color:#606770;font-weight:400}.empty{color:#777}dialog{border:0;border-radius:9px;max-width:94vw;cursor:zoom-out}dialog::backdrop{background:#111a}dialog img{display:block;max-height:87vh}
+@media(max-width:850px){#menu{display:block}nav{display:none;box-shadow:0 6px 12px #0002}nav.show{display:block}main{margin:0;padding:78px 18px}header{gap:12px;padding:0 8px}h1{font-size:33px}h2{font-size:25px}table{min-width:480px}header span{display:none}}@media print{nav,header,footer{display:none}main{margin:0;padding:0}article[hidden]{display:block}article{break-before:page}.scroll{overflow:visible}tr,img{break-inside:avoid}}
+header img{width:76px}header>a{color:inherit}nav summary{padding:6px 12px;color:#606770}nav summary:after{content:"›";float:right;font-size:24px;line-height:1}nav details[open] summary:after{transform:rotate(90deg)}nav details a{margin-left:14px}nav details:has(.active) summary{color:#276cff}nav a{border-radius:5px;margin-block:2px}nav a:hover,nav .active{background:#f2f3f4}.crumb a{color:inherit}.tip{border:1px solid green;background:#e6f7e6}.box{box-shadow:0 1px 2px #0002}@media(max-width:850px){header .ext{display:none}}nav .branch{display:flex;align-items:center}nav .branch a{min-width:0;overflow-wrap:anywhere}nav .branch button{cursor:pointer;flex:none;font-size:21px;width:32px}nav .branch button[aria-expanded=true]{transform:rotate(90deg)}nav .outline{margin:0 0 6px 26px;border-left:1px solid #dedfe2}nav .outline a{margin:2px 0 2px 5px;font-size:14px;padding-block:5px;padding-right:4px}nav .branch:has(a.active){background:#f2f3f4;border-radius:5px}nav a.parent{color:#276cff}#device{padding-bottom:40vh}@media print{#device{padding-bottom:0}}#add-device ol>li{margin-bottom:24px}#add-device img[width="240"]{display:inline-block;vertical-align:top;margin:0 12px 12px 0;max-width:100%;height:auto;border:1px solid #e2e6ed;border-radius:9px;box-sizing:border-box}#page-toc{display:none}article{overflow-wrap:anywhere}article h2,article h3{scroll-margin-top:80px}
+@media screen and (min-width:997px){
+body.with-toc{--toc:clamp(196px,19vw,310px)}
+.with-toc main{margin-right:var(--toc);padding-inline:20px;max-width:none}
+.with-toc #page-toc{display:block;position:fixed;top:80px;right:0;width:var(--toc);max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;border-left:1px solid #dadde1;padding:8px 14px 12px 16px;font-size:13px;line-height:1.6}
+#page-toc a{display:block;color:#535b65;padding:5px 0;overflow-wrap:anywhere}
+#page-toc .h3{padding-left:16px}
+#page-toc a:hover,#page-toc a[aria-current]{color:#276cff}
+}
+@media screen and (min-width:997px) and (max-width:1150px){nav{width:245px}main{margin-left:245px}}
+</style><header><button id="menu" aria-label="目录">☰</button><a href="https://docs.solarman.ai/zh/docs/EMH-2/safety"><img alt="英臻科技 IGEN" src="igen-logo.svg"></a><details><summary>EMH 系列</summary><div><a href="https://docs.solarman.ai/zh/docs/EMH-2/safety">EMH-2</a></div></details><details class="ext"><summary>EMS 系列</summary><div><a href="https://docs.solarman.ai/zh/docs/EMS-1-P/preface">EMS-1-P</a><br><a href="https://docs.solarman.ai/zh/docs/EMS-1-C/preface">EMS-1-C</a></div></details><a class="ext" href="https://docs.solarman.ai/zh/docs/D5-series-meter/introduction">智能电表</a><a class="ext" href="https://docs.solarman.ai/zh/docs/API/OpenData">API</a><span>Wise Pro 预览　 /　简体中文</span></header><nav><a href="https://docs.solarman.ai/zh/docs/EMH-2/safety">安全注意事项</a><a href="https://docs.solarman.ai/zh/docs/EMH-2/introduction">产品概述</a><a href="https://docs.solarman.ai/zh/docs/EMH-2/quick-start">快速上手</a><details open><summary>Web Interface</summary><a href="https://docs.solarman.ai/zh/docs/EMH-2/device">系统接入与设备管理</a><a href="#strategy">策略中心</a><a href="https://docs.solarman.ai/zh/docs/EMH-2/monitor">系统监控与实时概览</a><a href="https://docs.solarman.ai/zh/docs/EMH-2/system">系统管理</a></details><details open><summary>App Usage</summary><a href="https://docs.solarman.ai/zh/docs/EMH-2/add-device">添加设备</a></details><a href="https://docs.solarman.ai/zh/docs/EMH-2/tech-specs">技术参数</a></nav><main><article id="strategy"><div class="crumb"><a href="https://docs.solarman.ai/zh/docs/EMH-2/safety" aria-label="首页">⌂</a>　›　Web Interface　›　<span>策略中心</span></div><h1>策略中心</h1><h2 id="strategy/1功能概述">1. 功能概述</h2>
+<p>在策略中心，您可以指定设备何时运行、满足哪些条件时运行，以及执行什么动作。例如，您可以让支持定时充电的微储在低价时段充电。</p>
+<p>首次使用时，请先看<a href="#strategy/6从用电场景选择策略">从用电场景选择策略</a>。如果已启用策略但设备没有动作，请查看<a href="#strategy/7策略启用后没有达到预期怎么办">排查步骤</a>。</p>
+<img src="img/my_strategy.png" width="960" /> 
+<h2 id="strategy/2页面说明">2. 页面说明</h2>
+<p>进入【策略中心】模块后，默认显示“我的策略”页面。</p>
+<p>页面主要包括：</p>
+<ul>
+<li><strong>我的策略</strong>：已创建的策略列表。页面右上角提供【<strong>添加自动化策略</strong>】按钮，用于创建新的策略。</li>
+<li><strong><a href="#strategy/4策略模板">策略模板</a></strong>：系统预置策略</li>
+<li><strong><a href="#strategy/5电价参数">电价参数</a></strong>：用于策略计算的电价设置</li>
+</ul>
+<h2 id="strategy/3添加自动化策略">3. 添加自动化策略</h2>
+<p>点击“<strong>我的策略</strong>”页面右上角【<strong>添加自动化策略</strong>】按钮，系统弹出策略配置窗口，用于定义策略的执行逻辑。
+<img src="img/add_strategy.png" width="480" /></p>
+<h3>3.1 基础信息</h3>
+<p>用于定义策略的基本属性：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名称</td>
+<td>自定义策略名称，便于识别</td>
+</tr>
+<tr>
+<td>生效日期</td>
+<td>- 永久<br /> - 指定日期（可设置起止时间）</td>
+</tr>
+<tr>
+<td>生效时段</td>
+<td>- 全天 <br />- 指定时段（支持时间段配置）</td>
+</tr>
+<tr>
+<td>启用状态</td>
+<td>控制策略是否生效</td>
+</tr>
+<tr>
+<td>优先级</td>
+<td>用于多策略冲突时的执行顺序（高优先级优先执行）</td>
+</tr>
+</tbody>
+</table></div>
+<p>当选择“指定日期”或“指定时段”时：</p>
+<ul>
+<li>可设置起止日期范围</li>
+<li>可设置多个时间段（如分时运行）</li>
+<li>支持时间轴方式直观配置运行时间</li>
+</ul>
+<img src="img/strategy_period.png" width="600" /> 
+<p>适用于峰谷电价调度、分时控制等场景</p>
+<h3>3.2 条件参数</h3>
+<p>用于定义策略触发条件。</p>
+<p>点击“+”可添加条件，例如：</p>
+<ul>
+<li>购电价</li>
+<li>售电价</li>
+</ul>
+<img src="img/strategy_condition.png" width="360" /> 
+<p>当满足设定条件时，策略将被触发执行。</p>
+<h3>3.3 动作参数</h3>
+<p>用于定义策略执行内容。</p>
+<p>点击“+”可添加动作，依次完成：选择设备、选择参数、参数范围。</p>
+<img src="img/strategy_action.png" width="360" /> 
+<div class="box warning"><strong>警告</strong>
+<ul>
+<li>未启用的策略不会生效</li>
+<li>同一时段内，若多条策略同时满足条件且控制同一设备的同一动作，优先执行高优先级策略。提高策略优先级无法绕过设备保护和运行限制。</li>
+<li>条件与动作需合理匹配，否则可能导致策略无效</li>
+<li>建议避免设置冲突策略（如同时控制同一设备）</li>
+</ul>
+</div>
+<p>策略生效后，系统将根据设定逻辑自动执行，无需人工干预，从而实现智能化运行管理。</p>
+<hr>
+<h2 id="strategy/4策略模板">4. 策略模板</h2>
+<p>在【<strong>策略中心</strong>】模块中，进入“<strong>策略模板</strong>”页面，可查看系统提供的预置策略模板。用户可基于模板快速创建自动化策略，提高配置效率。</p>
+<h3>4.1 功能概述</h3>
+<p>策略模板为系统预设的典型运行策略集合，用户无需从零配置，可直接基于模板生成自动化策略，并根据实际需求进行调整。
+<img src="img/strategy_template.png" width="960" /></p>
+<h3>4.2 页面说明</h3>
+<p>页面以卡片形式展示各类策略模板，主要包括：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态电价策略模板</td>
+<td>根据电价变化自动调整运行策略</td>
+</tr>
+<tr>
+<td>自定义策略模板</td>
+<td>支持用户灵活配置控制逻辑</td>
+</tr>
+<tr>
+<td>定时充电策略模板</td>
+<td>按设定时间进行充电控制</td>
+</tr>
+<tr>
+<td>自发自用策略模板</td>
+<td>优先使用本地发电，降低用电成本</td>
+</tr>
+<tr>
+<td>需量管理策略模板</td>
+<td>根据用电负荷进行优化控制</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个模板卡片均提供快速使用入口</p>
+<h3>4.3 模板加载机制</h3>
+<ul>
+<li>页面默认显示部分常用策略模板</li>
+<li>点击右上角【<strong>刷新</strong>】按钮后，可加载并显示更多策略模板</li>
+</ul>
+<p>若未看到完整模板列表，请先执行刷新操作</p>
+<h3>4.4 使用方式</h3>
+<p>策略模板可用于创建自动化策略，具体方式如下：</p>
+<ol>
+<li>进入“<strong>策略模板</strong>”页面</li>
+<li>选择目标策略模板</li>
+<li>点击 <img src="img/add_icon.png" width="20" style="vertical-align: middle;" /> 进入使用</li>
+<li>根据需要修改参数</li>
+<li>保存为新的自动化策略</li>
+<li>设置完成后在“<strong>我的策略</strong>”页面查看相关数据</li>
+</ol>
+<img src="img/strategy_template.png" width="960" /> 
+<img src="img/add_strategy_using_template.png" width="960" /> 
+<h3>4.5 与自动化策略的关系</h3>
+<ul>
+<li>自动化策略：实际执行的控制逻辑</li>
+<li>策略模板：预设方案（参考/快速创建）</li>
+</ul>
+<p>用户可通过两种方式创建策略：</p>
+<ul>
+<li>方式一：在“我的策略”中手动创建（见<a href="#strategy/3添加自动化策略">添加自动化策略</a>）</li>
+<li>方式二：基于策略模板快速生成</li>
+</ul>
+<div class="box info"><strong>说明</strong>
+<ul>
+<li>模板仅为参考配置，使用前建议根据实际场景调整参数</li>
+<li>不同模板适用于不同运行场景，选择时需结合实际需求</li>
+<li>模板生成策略后，可在“我的策略”中进行进一步修改</li>
+</ul>
+</div>
+<p>通过合理使用策略模板，用户可快速构建适用于不同场景的自动化控制策略，实现系统运行优化。</p>
+<hr>
+<h2 id="strategy/5电价参数">5. 电价参数</h2>
+<p>在【<strong>策略中心</strong>】模块中，进入“<strong>电价参数</strong>”页面，可对系统运行所需的电价信息进行配置。电价参数是自动化策略（如动态电价策略、充放电策略等）的重要输入依据。</p>
+<img src="img/price_parameter.png" width="960" /> 
+<h3>5.1 功能概述</h3>
+<p>本页面用于设置设备运行过程中涉及的电价参数，包括购电电价与售电电价。系统可基于电价信息，实现分时调度、峰谷套利及能量优化管理。</p>
+<h3>5.2 页面说明</h3>
+<p>页面主要分为两部分：</p>
+<p><strong>1️⃣购电电价</strong></p>
+<p>用于配置从电网购电时的电价参数。</p>
+<p>电价右侧【<strong>购电电价设置</strong>】按钮进入配置页面。</p>
+<p>电价类型选择：</p>
+<ul>
+<li>固定电价</li>
+<li>时段电价</li>
+<li>动态电价</li>
+</ul>
+<img src="img/purchase.png" width="360" /> 
+<p><strong>2️⃣ 售电电价</strong></p>
+<p>用于配置向电网售电（上网）时的电价参数。</p>
+<p>电价右侧【<strong>售电电价设置</strong>】按钮进入配置页面。</p>
+<p>电价类型选择：</p>
+<ul>
+<li>固定电价</li>
+<li>动态电价</li>
+</ul>
+<img src="img/selling.png" width="360" /> 
+<p>👉 用户可根据当地电价政策或用电需求进行配置。</p>
+<h3>5.3 使用说明</h3>
+<p>使用电价触发策略前，请核对购电价与售电价。使用固定时段的模板时，请按配置页面要求填写时间及其他必填参数。</p>
+<div class="box tip"><strong>提示</strong>
+<ul>
+<li>请根据实际电价标准进行设置</li>
+<li>分时电价需确保时间段划分准确</li>
+<li>购电电价与售电电价应分别配置，避免逻辑冲突</li>
+</ul>
+</div>
+<p>合理配置电价参数，有助于系统实现能量优化调度，提高经济收益。</p>
+<h2 id="strategy/6从用电场景选择策略">6. 从用电场景选择策略</h2>
+<h3>6.1 启用前先检查设备</h3>
+<ol>
+<li>打开 <a href="https://docs.solarman.ai/zh/docs/EMH-2/device">HEMS 配置中的设备接入配置</a>，确认电表与微储在线。打开“实时概览”，查看电网功率和电池剩余电量（SOC）是否更新。</li>
+<li>在正常用电过程中，观察一台电器启停前后的电网读数。若其他设备出力稳定，用电增加时应看到购电增加或回送减少。读数长期不变时，请先核对电表状态和计量范围。</li>
+<li>进入“策略中心 → 策略模板”，选择下表中适合的模板。打开配置页，确认能选到目标设备和对应动作。能查看设备数据，并不代表当前型号支持全部控制动作。</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>您的目标</th>
+<th>可先查看的模板</th>
+<th>重点观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>优先用自家光伏发的电</td>
+<td>自发自用</td>
+<td>光伏出力变化时，电池充放电方向和购电功率如何变化</td>
+</tr>
+<tr>
+<td>多台电器同时运行时减少电网取电</td>
+<td>需量管理</td>
+<td>购电功率或指定时段的平均需量是否符合设置</td>
+</tr>
+<tr>
+<td>低价时充电、高价时放电</td>
+<td>峰谷套利（需支持电价条件与充放电动作）</td>
+<td>核对当前购电价和电池充放电方向</td>
+</tr>
+<tr>
+<td>在固定时间段充电</td>
+<td>定时充电</td>
+<td>到达开始和结束时间后，电池状态如何变化</td>
+</tr>
+<tr>
+<td>依据实际电价调整充放电</td>
+<td>动态电价</td>
+<td>当前价格、有效时段和策略条件是否一致</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.2 自发自用：查看光伏余电的去向</h3>
+<p>选择“自发自用策略模板”，核对电表与储能设备后保存并启用。在用电相对稳定时，分别观察光伏出力较低和较高的两个时段。</p>
+<ul>
+<li><strong>光伏出力增加时</strong>，先看购电功率是否下降。如果电池此前正在放电，也可能先看到放电功率减小。</li>
+<li><strong>光伏出力超过家庭用电时</strong>，查看电池是否转为充电，同时核对电网回送情况。若电池已满或达到充电上限，请结合馈网限制和设备状态判断余电去向。</li>
+<li><strong>光伏出力回落时</strong>，查看充电功率是否下降，以及家庭负载由哪些电源供电。</li>
+</ul>
+<h3>6.3 需量管理：用两台微储减少高峰购电</h3>
+<p>例如，家中一台大功率电器启动后，您希望减少从电网取电的功率。先打开“需量管理策略模板”，确认当前版本提供的控制目标。</p>
+<ol>
+<li><strong>确认控制对象。</strong> 如果页面显示一个并机组，按组查看和配置。如果分别显示两台微储，请核对各自可用的控制动作和功率范围，避免把全屋目标重复填给每台设备。</li>
+<li><strong>核对目标的含义。</strong> 瞬时购电功率看当前读数，平均需量看完整统计时段。请按页面标注的单位、统计窗口和家庭用电约定设置。若没有对应参数，请先确认模板是否适用。</li>
+<li><strong>保存并启用。</strong> 在“我的策略”中核对日期、时段、启用状态和优先级。记录启用前的设置，便于恢复。</li>
+<li><strong>查看执行效果。</strong> 打开<a href="https://docs.solarman.ai/zh/docs/EMH-2/monitor">实时概览</a>，在家庭负载相近、光伏稳定时比较启用前后的购电功率和储能出力。若采用平均需量，请等统计窗口结束后再比较。</li>
+</ol>
+<p>当家中大功率电器启动时，先看负载增加了多少，再看两台微储的合计出力和电网购电功率。电器关闭后，观察出力是否随负载回落。若要判断削峰效果，请比较负载相近时启用前后的读数。</p>
+<div class="box info"><strong>怎样读懂双机功率</strong>
+<p>仅以瞬时功率为例，假设家庭负载为 800 W，没有光伏或其他电源，目标购电功率为 400 W。忽略损耗时，两台微储合计需要提供约 400 W。两台设备各自的出力可以不同。如果页面已显示并机总功率，请勿再加上单台功率。</p>
+<p>以上数值只用于说明计算方法。实际效果受设备可用功率、电量、策略设置及负载变化影响。</p>
+</div>
+<h3>6.4 峰谷套利：低价充电、高价放电</h3>
+<p>如果您采用分时电价，可以先检查当前设备是否支持按购电价控制充电和放电。只有定时充电功能时，无法据此判断高价时段会自动放电。</p>
+<ol>
+<li><strong>核对电价。</strong> 打开“策略中心 → 电价参数 → 购电电价设置”，按实际电价方案填写谷段、峰段和对应价格，核对币种、单位和时区。</li>
+<li><strong>检查两个动作。</strong> 在“我的策略”中查看可用的触发条件和执行动作。若支持电价触发，分别设置低价时充电、高价时放电，检查充放电限制和备电下限，再保存并启用。</li>
+<li><strong>观察价格切换。</strong> 在低价时段查看电池是否充电。进入高价时段后，先核对当前购电价是否已更新，再到“实时概览”查看电池是否转为放电。负载与光伏出力相近时，可对比两段的购电功率。</li>
+<li><strong>如果只充不放。</strong> 检查放电条件是否满足、电池是否已到放电下限，以及是否有更高优先级策略控制同一动作。</li>
+</ol>
+<p>若仅按固定时间充电，可使用定时充电策略模板。若需跟随市场价格变化，请核对动态电价来源和更新时间。估算费用变化时，请比较不同时段的购电量和单价，仅凭瞬时功率无法确定节省金额。</p>
+<h2 id="strategy/7策略启用后没有达到预期怎么办">7. 策略启用后没有达到预期怎么办</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>看到的现象</th>
+<th>先检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找不到模板或目标设备</td>
+<td>刷新模板列表，检查设备在线状态、型号、固件和账户控制权限。</td>
+</tr>
+<tr>
+<td>已启用，但设备没有动作</td>
+<td>核对网关时间、策略时段及触发条件。检查是否有更高优先级的策略控制同一动作。</td>
+</tr>
+<tr>
+<td>两台微储只有一台放电</td>
+<td>先核对控制对象和合计出力，再比较两台设备的 SOC、放电下限、功率限制和告警。</td>
+</tr>
+<tr>
+<td>电池有电，购电仍高于预期</td>
+<td>确认比较的是瞬时值还是平均值，检查备电预留、可用放电功率以及电表数据更新时间。</td>
+</tr>
+<tr>
+<td>停用策略后仍在充放电</td>
+<td>核对其他策略以及微储自身的运行计划，并查看实际功率，确认设备当前由哪项设置控制。</td>
+</tr>
+</tbody>
+</table></div>
+<p>如需技术支持，请提供设备型号、固件版本、发生时间及所在时区，并附上策略配置和同一时段的能量流截图。请遮挡账号、序列号、二维码和密钥。</p>
+<footer><a href="https://docs.solarman.ai/zh/docs/EMH-2/device"><small>上一章</small>系统接入与设备管理</a><a href="https://docs.solarman.ai/zh/docs/EMH-2/monitor"><small>下一章</small>系统监控与实时概览</a></footer></article></main><dialog><img alt="图片放大"></dialog>
+<script>
+const $=s=>document.querySelector(s), links=[...document.querySelectorAll('nav a')],nav=$('nav'),dlg=$('dialog')
+let current,sections
+document.querySelectorAll('#device h2,#device h3,#device h4,#device h5').forEach((h,i)=>{if(!h.id)h.id='device/section-'+(i+1)})
+const toc=document.createElement('aside')
+toc.id='page-toc'
+toc.setAttribute('aria-label','本页目录')
+document.body.append(toc)
+let entries=[],selected
+for(const art of document.querySelectorAll('article')){
+ art.querySelectorAll('h2,h3').forEach((h,i)=>{if(!h.id)h.id=art.id+'/topic-'+(i+1)})
+}
+function makeToc(){
+ toc.replaceChildren();selected=null
+ entries=sections.filter(h=>h.matches('h2,h3')).map(h=>{
+ const a=document.createElement('a')
+ a.href='#'+h.id;a.textContent=h.textContent;a.className=h.localName
+ toc.append(a);return {h,a}
+ })
+ toc.hidden=!entries.length
+ document.body.classList.toggle('with-toc',!!entries.length)
+ toc.scrollTop=0
+}
+function mark(){
+ let focus=entries.filter(e=>e.h.getBoundingClientRect().top<=102).pop()||entries[0]
+ if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2)focus=entries.at(-1)
+ if(focus&&selected!==focus){
+ selected?.a.removeAttribute('aria-current')
+ selected=focus;focus.a.setAttribute('aria-current','location')
+ const r=focus.a.getBoundingClientRect(),b=toc.getBoundingClientRect()
+ if(r.top<b.top||r.bottom>b.bottom)toc.scrollTop+=r.top-b.top-b.height/2
+ }
+
+}
+function show(){let key=decodeURIComponent(location.hash.slice(1))||'strategy',target=document.getElementById(key)||$('article'),page=target.closest('article')||$('article')
+if(current)current.hidden=true;page.hidden=false;current=page;sections=[...page.querySelectorAll('h2,h3,h4,h5')];makeToc();document.title=page.querySelector('h1').textContent+' | Wise Pro 技术手册'
+let a=links.find(x=>x.hash==='#'+page.id);if(a.closest('details'))a.closest('details').open=true
+links.forEach(x=>x.classList.toggle('active',x===a));scrollTo(0,target===page?0:target.getBoundingClientRect().top+scrollY-80);mark();let l=a;if(l.offsetTop<nav.scrollTop||l.offsetTop>nav.scrollTop+nav.clientHeight-50)nav.scrollTop=l.offsetTop-100}
+document.onclick=e=>{let a=e.target.closest('a');if(a){nav.classList.remove('show');document.querySelectorAll('header details').forEach(d=>d.open=false);if(a.hash&&a.hash===location.hash){e.preventDefault();show()}}if(e.target.matches('article img')){dlg.querySelector('img').src=e.target.src;dlg.showModal()}}
+$('#menu').onclick=()=>nav.classList.toggle('show');dlg.onclick=()=>dlg.close();onhashchange=show;onscroll=mark;history.scrollRestoration='manual';show();onload=show
+</script></html>
